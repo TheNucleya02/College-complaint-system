@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# ALL MODEL FILES - DO NOT PUSH
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.safetensors
+*.bin
+
+# Specifically ignore your model files
+best_distilbert_model.pt
+best_priority_model.pt
+baseline_model.pkl
+priority_xgboost_model.pkl
+
+# Model directories - ignore everything except configs
+models/distilbert_classifier/*.pt
+models/distilbert_classifier/*.bin
+models/distilbert_classifier/*.pth
+models/distilbert_classifier/*.safetensors
+models/distilbert_classifier/*.pkl
+models/distilbert_classifier/model.safetensors
+models/distilbert_classifier/label_encoder.pkl
+
+models/priority_distilbert_model/*.pt
+models/priority_distilbert_model/*.bin
+models/priority_distilbert_model/*.pth
+models/priority_distilbert_model/*.safetensors
+models/priority_distilbert_model/*.pkl
+models/priority_distilbert_model/model.safetensors
+models/priority_distilbert_model/priority_order.pkl
+
+# Dataset files
+dataset/
+*.csv
+*.json
+*.xlsx
+*.tsv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+*.cache
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment
+.env
+.env.local
+
+# Large files
+*.h5
+*.hdf5
+*.parquet
+
+# Transformers cache
+.transformers_cache/
+transformers_cache/

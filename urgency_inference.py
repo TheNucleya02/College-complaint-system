@@ -270,8 +270,6 @@ class DistilBertUrgencyPredictor:
             result['confidence'] = float(np.max(proba))
         
         return result
-        
-        return result
 
 # ============================================================================
 # ENSEMBLE PREDICTOR
@@ -478,58 +476,3 @@ if __name__ == "__main__":
     print("\n" + "=" * 80)
     print("✓ Inference pipeline ready for use!")
     print("=" * 80)
-
-
-# %%
-# Quick local test for priority_order normalization logic
-# This doesn't load models or transformers; it only exercises the mapping normalization used in predictors.
-
-def normalize_priority_order(raw_priority_order):
-    if isinstance(raw_priority_order, dict):
-        if all(isinstance(k, str) for k in raw_priority_order.keys()) and all(isinstance(v, int) for v in raw_priority_order.values()):
-            return {int(v): str(k) for k, v in raw_priority_order.items()}
-        elif all(isinstance(k, int) for k in raw_priority_order.keys()):
-            return {int(k): str(v) for k, v in raw_priority_order.items()}
-        else:
-            try:
-                return {int(k): v for k, v in raw_priority_order.items()}
-            except Exception:
-                return {0: 'Low', 1: 'Medium', 2: 'High', 3: 'Urgent'}
-    else:
-        return {0: 'Low', 1: 'Medium', 2: 'High', 3: 'Urgent'}
-
-# Test cases
-cases = [
-    {'Low': 0, 'Medium': 1, 'High': 2, 'Urgent': 3},  # label->int
-    {0: 'Low', 1: 'Medium', 2: 'High', 3: 'Urgent'},  # int->label
-    {'0': 'Low', '1': 'Medium'},                       # string keys
-    None
-]
-
-for c in cases:
-    print('Input:', c)
-    print('Normalized:', normalize_priority_order(c))
-    print('---')
-
-
-# %%
-
-predictor = XGBoostUrgencyPredictor()
-result = predictor.predict("There is no water supply in the bathroom. You need to fix it immediately", category="Water supply")
-print(result)
-
-# %%
-
-predictor = DistilBertUrgencyPredictor()
-result = predictor.predict("DOOR is broken.the situation is very critical!")
-print(result)
-
-# %%
-predictor = EnsembleUrgencyPredictor()
-result = predictor.predict("Window broken. Very urgent", category="HOUSING", method='ensemble')
-print(result)
-
-
-
-
-

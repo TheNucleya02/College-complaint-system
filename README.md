@@ -25,7 +25,7 @@ An NLP-based text classification system that automatically categorizes student c
 ### Setup
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/complaint-system.git
+git clone https://github.com/TheNucleya02/College-complaint-system.git
 cd complaint-system
 
 # Create virtual environment

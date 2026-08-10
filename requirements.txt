@@ -17,7 +17,8 @@ optuna>=3.3,<5
 
 # Deployment & Optimization
 onnx>=1.14,<2
-onnxruntime>=1.15,<2
+onnxruntime>=1.16,<2
+optimum>=1.17,<2
 fastapi>=0.100,<1
 uvicorn>=0.22,<1
 pydantic>=2.0,<3

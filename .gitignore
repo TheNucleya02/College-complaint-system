@@ -86,4 +86,5 @@ logs/
 .transformers_cache/
 transformers_cache/
 
-implementation_plan.md
+todo.txt
+info.md

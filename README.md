@@ -378,28 +378,6 @@ In production, inference cost matters. If 5,000 students submit complaints durin
 - DistilBERT FP32: 5,000 × 50ms = **250 seconds**
 - DistilBERT INT8 (ONNX): 5,000 × 25ms = **125 seconds**
 
-Quantization cuts that in half with <1% F1 drop. At scale, this is the difference between a responsive system and a queued backlog.
-
----
-
-## 📈 Results Summary
-
-> Results will be updated after Phase 2 and Phase 3 completion.
-
-| Model | Macro F1 | Inference (ms) | Size (MB) |
-|-------|----------|----------------|-----------|
-| Naive Bayes + TF-IDF | — | ~1 | ~2 |
-| SVM + TF-IDF | — | ~1 | ~2 |
-| Logistic Regression + TF-IDF | 97.2% | ~1 | ~2 |
-| BiLSTM + GloVe | — | ~10 | ~50 |
-| DistilBERT (FP32) | 99.4%* | ~50 | 267 |
-| DistilBERT (INT8, ONNX) | — | ~25 | ~70 |
-| BERT-base (FP32) | — | ~100 | 440 |
-
-*\*Measured on synthetic template data — likely inflated. Will re-evaluate on v2 dataset.*
-
----
-
 ## ⚠️ Known Limitations & Honest Caveats
 
 | Limitation | Impact | Mitigation |
@@ -409,20 +387,6 @@ Quantization cuts that in half with <1% F1 drop. At scale, this is the differenc
 | Class imbalance in priority | Urgent/Low dominate, Medium underrepresented | Focal loss + stratified sampling |
 | Single-language (English) | Non-English complaints fail | Back-translation adds some Hindi robustness |
 | No human evaluation | Can't verify outputs are actually useful | Needs user study with real admins |
-
----
-
-## 🗺️ Roadmap
-
-- [x] Phase 1: Baseline classification (TF-IDF + LogReg + DistilBERT)
-- [x] Phase 2: Priority model (XGBoost + feature engineering)
-- [x] Phase 3: FastAPI inference server
-- [x] Phase 4: Exploratory data analysis
-- [ ] Phase 5: Improved synthetic data (LLM augmentation)
-- [ ] Phase 6: Full model comparison (6 models) + cross-validation
-- [ ] Phase 7: SHAP explainability + attention visualization
-- [ ] Phase 8: ONNX export + INT8 quantization benchmarks
-- [ ] Phase 9: Statistical significance testing
 
 ---
 

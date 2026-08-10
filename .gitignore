@@ -85,3 +85,5 @@ logs/
 # Transformers cache
 .transformers_cache/
 transformers_cache/
+
+implementation_plan.md

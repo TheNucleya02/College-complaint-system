@@ -526,14 +526,6 @@ def api_predict_both(payload: Complaint, urgency_model: str = "xgb", class_model
 # -------------------------
 # Requirements (copy to requirements.txt)
 # -------------------------
-REQUIREMENTS = """
-fastapi
-uvicorn[standard]
-transformers
-torch
-xgboost
-numpy
-pydantic
-"""
+# NOTE: Requirements are defined in the top-level requirements.txt; this constant is now deprecated.
 
 

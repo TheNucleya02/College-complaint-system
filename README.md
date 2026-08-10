@@ -12,7 +12,15 @@ An NLP-based text classification system that automatically categorizes student c
 
 ## Project Structure
 ```
-[Include the tree structure above]
+complaint-system/
+├─ app.py                     # FastAPI server
+├─ classification_inference.py  # Category prediction utilities
+├─ urgency_inference.py          # Priority prediction utilities
+├─ requirements.txt            # Dependency list
+├─ README.md                  # This document
+├─ training/                  # (Optional) training scripts
+├─ notebooks/                 # Organized notebooks (see below)
+└─ models/                    # Pretrained model files
 ```
 
 ## Installation

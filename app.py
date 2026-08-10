@@ -523,9 +523,5 @@ def api_predict_both(payload: Complaint, urgency_model: str = "xgb", class_model
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# -------------------------
-# Requirements (copy to requirements.txt)
-# -------------------------
-# NOTE: Requirements are defined in the top-level requirements.txt; this constant is now deprecated.
 
 

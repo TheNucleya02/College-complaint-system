@@ -7,7 +7,7 @@ Predicts priority level (Low/Medium/High/Urgent) for new complaints
 import pickle
 import torch
 import numpy as np
-import pandas as pd
+# import pandas as pd  # Removed unused import
 from transformers import DistilBertTokenizer, DistilBertForSequenceClassification
 
 # ============================================================================
